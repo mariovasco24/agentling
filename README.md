@@ -185,10 +185,29 @@ Other things to know:
 | Agent | Status | How it connects |
 |---|---|---|
 | **[Claude Code](https://claude.com/claude-code)** | ✅ Supported (verified in the Claude desktop app's Code tab) | Automatic: `npm run setup` registers [hooks](https://docs.claude.com/en/docs/claude-code/hooks) in `~/.claude/settings.json` |
+| **Hexagon** | Optional watcher | [Watch one external run](#watch-a-hexagon-run) |
 | **Any command-line tool** | ✅ Generic adapter | You call a command (below) |
 | Other agents | 🧩 Open for contributions | Write an [adapter](src/adapters/README.md) — usually a single small file |
 
 > Claude Code has no "thinking" event, so *thinking* is measured as the time between your prompt and the first tool call (and between tool calls). If you interrupt with <kbd>Esc</kbd>, no event is sent, so *thinking* / *working* fall back to *idle* after 5 minutes without signals.
+
+### Watch a Hexagon run
+
+If you use Hexagon, the pet can tell you when a runner has a patch waiting for review.
+With Node 20+ on the control plane host, install the optional [SDK release](https://github.com/NexusFox88/Hexagon/releases/tag/sdk-v0.2.0)
+once in this checkout, then start one watcher per run:
+
+```bash
+npm install --no-save --package-lock=false --ignore-scripts https://github.com/NexusFox88/Hexagon/releases/download/sdk-v0.2.0/hexagon-agent-sdk-0.2.0.tgz
+node scripts/watch-hexagon.js RUN_ID
+```
+
+Replace `RUN_ID` with the UUID of your external run. If your Node app already has an
+SDK client, call `watchHexagon(client, runId)` from [the watcher](scripts/watch-hexagon.js)
+instead. No extra install is needed for that path.
+
+Review the patch in Hexagon. Agentling only displays its status. Press Ctrl+C to stop
+watching without cancelling the job. Restart the command to catch up after a disconnect.
 
 ### Use it with any other tool
 
