@@ -4,6 +4,9 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+### Added
+- An optional watcher for Hexagon runner reviews. Reopening a run skips old alerts.
+
 ## [1.0.1] - 2026-10-23
 
 ### Changed
